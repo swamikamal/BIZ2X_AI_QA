@@ -1,0 +1,126 @@
+version: "5.0.0"
+platform: "Biz2X AI Loan Underwriting Platform"
+target_release: "R5"
+
+precedence_policy:
+  - tier: 1
+    classification: "Hard Reject"
+    rules: ["RULE-INC-01", "RULE-FOIR-01"]
+    note: "Hard rejections override all Manual Review triggers when multiple rules fail."
+  - tier: 2
+    classification: "Manual Review"
+    rules: ["RULE-BAL-01", "RULE-BNC-01", "RULE-CONF-01"]
+  - tier: 3
+    classification: "Approve"
+    note: "Granted only when Tier 1 and Tier 2 checks pass and confidence >= 0.80."
+
+rules:
+  - rule_id: "RULE-INC-01"
+    name: "Minimum Monthly Income"
+    introduced_in: "R1"
+    deprecated_in: null
+    precedence: 1
+    threshold: "monthly_income < 25000"
+    outcome: "Reject"
+    ai_module: "extraction_engine"
+    status: "active"
+
+  - rule_id: "RULE-FOIR-01"
+    name: "Maximum FOIR Ratio"
+    introduced_in: "R2"
+    deprecated_in: null
+    precedence: 1
+    threshold: "((emi / monthly_income) * 100) > 60"
+    outcome: "Reject"
+    ai_module: "underwriting_engine"
+    status: "active"
+
+  - rule_id: "RULE-BAL-01"
+    name: "Minimum Average Balance"
+    introduced_in: "R2"
+    deprecated_in: null
+    precedence: 2
+    threshold: "average_balance < 10000"
+    outcome: "Manual Review"
+    ai_module: "underwriting_engine"
+    status: "active"
+
+  - rule_id: "RULE-BNC-01"
+    name: "Maximum Bounced Transactions"
+    introduced_in: "R2"
+    deprecated_in: null
+    precedence: 2
+    threshold: "bounced_transactions > 3"
+    outcome: "Manual Review"
+    ai_module: "underwriting_engine"
+    status: "active"
+
+  - rule_id: "RULE-LEG-01"
+    name: "Legacy Income Score"
+    introduced_in: "R1"
+    deprecated_in: "R3"
+    precedence: null
+    threshold: "legacy_income_score < threshold"
+    outcome: "Deprecated"
+    ai_module: "legacy_scoring"
+    status: "deprecated"
+
+  - rule_id: "RULE-MAND-01"
+    name: "Mandatory Field Enforcement"
+    introduced_in: "R4"
+    deprecated_in: null
+    precedence: 0
+    threshold: "required_fields_non_empty == true"
+    outcome: "Block Submission"
+    ai_module: "intake_validation"
+    status: "active"
+
+  - rule_id: "RULE-DYN-01"
+    name: "Dynamic Rule Hot-Reload"
+    introduced_in: "R4"
+    deprecated_in: null
+    precedence: 1
+    threshold: "rule_config_updated_without_deploy == true"
+    outcome: "Reflect Live"
+    ai_module: "dynamic_rules_engine"
+    status: "active"
+
+  - rule_id: "RULE-PROD-01"
+    name: "Product-Specific Eligibility Isolation"
+    introduced_in: "R4"
+    deprecated_in: null
+    precedence: 1
+    threshold: "rule.loan_product == application.loan_product"
+    outcome: "Scoped Evaluation"
+    ai_module: "dynamic_rules_engine"
+    status: "active"
+
+  - rule_id: "RULE-CONF-01"
+    name: "AI Confidence Score Gate"
+    introduced_in: "R5"
+    deprecated_in: null
+    precedence: 2
+    threshold: "confidence_score < 0.80 OR confidence_score == null OR out_of_bounds([0,1])"
+    outcome: "Manual Review"
+    ai_module: "confidence_scoring"
+    status: "active"
+
+  - rule_id: "RULE-EXPL-01"
+    name: "Faithful AI Explainability & Reasoning"
+    introduced_in: "R5"
+    deprecated_in: null
+    precedence: 3
+    threshold: "cites_exact_rules == true AND no_legacy_income_score == true"
+    outcome: "Audit Gate"
+    ai_module: "explainability_module"
+    status: "active"
+
+  - rule_id: "RULE-CHAT-01"
+    name: "Grounded AI Assistant & Fallback Contract"
+    introduced_in: "R2"
+    deprecated_in: null
+    precedence: 3
+    threshold: "missing_data -> 'Information not available for this application.'"
+    outcome: "Grounded Response"
+    ai_module: "chatbot_grounding"
+    status: "active"

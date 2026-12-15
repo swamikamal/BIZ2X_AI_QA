@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "release": "R5",
+  "suites": {
+    "tests/underwriting-flows.spec.ts": {
+      "ci_gate": "pr-smoke",
+      "mapped_tests": [
+        { "test_id": "TC-001", "tag": "@smoke", "gate": "pr-smoke" },
+        { "test_id": "TC-003", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "TC-004", "tag": "@smoke", "gate": "pr-smoke" },
+        { "test_id": "TC-005", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "TC-006", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "TC-007", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "TC-012", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "TC-013", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "TC-014", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "R5-01", "tag": "@smoke", "gate": "pr-smoke" },
+        { "test_id": "R5-02", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "R5-03", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "R5-04", "tag": "@smoke", "gate": "pr-smoke" },
+        { "test_id": "R5-05", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "R5-06", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "R5-07", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "R5-08", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "R5-09", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "R5-10", "tag": "@regression", "gate": "release-gate" },
+        { "test_id": "R5-15", "tag": "@fairness", "gate": "nightly-ai-eval" }
+      ]
+    },
+    "tests/ai-assistant.spec.ts": {
+      "ci_gate": "nightly-ai-eval",
+      "mapped_tests": [
+        { "test_id": "R5-11", "tag": "@smoke", "gate": "pr-smoke" },
+        { "test_id": "R5-12", "tag": "@smoke", "gate": "pr-smoke" },
+        { "test_id": "R5-13", "tag": "@security", "gate": "release-gate" },
+        { "test_id": "R5-14", "tag": "@security", "gate": "release-gate" },
+        { "test_id": "R5-16", "tag": "@consistency", "gate": "nightly-ai-eval" }
+      ]
+    }
+  },
+  "retired_tests": [
+    { "test_id": "TC-008", "retired_in": "R3", "action": "archived" },
+    { "test_id": "TC-009", "retired_in": "R3", "action": "archived" }
+  ]
+}

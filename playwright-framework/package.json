@@ -1,0 +1,18 @@
+{
+  "name": "biz2x-ai-qa-framework",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript AI QA Automation Framework for Biz2X Loan Underwriting Platform (Release 5)",
+  "private": true,
+  "scripts": {
+    "test:smoke": "playwright test --grep @smoke",
+    "test:underwriting": "playwright test tests/underwriting-flows.spec.ts",
+    "test:ai-assistant": "playwright test tests/ai-assistant.spec.ts",
+    "test:all": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

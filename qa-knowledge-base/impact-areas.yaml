@@ -1,0 +1,28 @@
+version: "5.0.0"
+description: "Upstream-to-downstream dependency graph for automated regression impact scoping."
+
+components:
+  extraction_schema:
+    upstream_owners: ["ai-extraction-service"]
+    downstream_consumers: ["underwriting_engine", "confidence_scoring", "chatbot_grounding"]
+    auto_flag_tests: ["TC-001", "TC-014", "R5-09", "R5-11", "R5-13"]
+
+  confidence_scoring:
+    upstream_owners: ["r5-confidence-model"]
+    downstream_consumers: ["underwriting_engine", "manual_review_queue", "explainability_module"]
+    auto_flag_tests: ["TC-001", "TC-006", "TC-012", "R5-01", "R5-02", "R5-03", "R5-04", "R5-09", "R5-15"]
+
+  explainability_module:
+    upstream_owners: ["r5-explainability-llm"]
+    downstream_consumers: ["underwriting_ui", "audit_log"]
+    auto_flag_tests: ["TC-005", "TC-006", "TC-007", "TC-012", "TC-014", "R5-06", "R5-07", "R5-08", "R5-16"]
+
+  dynamic_rules_engine:
+    upstream_owners: ["rule-config-service"]
+    downstream_consumers: ["underwriting_engine", "explainability_module"]
+    auto_flag_tests: ["TC-011", "TC-012", "R5-08"]
+
+  chatbot_grounding:
+    upstream_owners: ["rag-assistant-service"]
+    downstream_consumers: ["ai_assistant_drawer"]
+    auto_flag_tests: ["R5-11", "R5-12", "R5-13", "R5-14", "R5-16"]
