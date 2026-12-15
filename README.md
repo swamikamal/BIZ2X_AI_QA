@@ -2,6 +2,14 @@
 
 Reference **Playwright + TypeScript AI QA Automation Framework** and **Version-Controlled QA Knowledge Base** for an AI-powered loan underwriting platform (Release 5).
 
+## Design Philosophy & Engineering Approach
+
+1. **Decouple Deterministic Rules from Probabilistic AI:** Financial thresholds (`Income < ₹25,000`, `FOIR > 60%`, `Balance < ₹10,000`, `Bounces > 3`) and rule precedence belong in a deterministic TypeScript Oracle (`underwritingOracle.ts`), while LLM extraction, confidence scoring (`τ = 0.80`), explainability, and chatbot grounding are validated through explicit contract assertions (`aiValidators.ts`).
+2. **Deterministic Oracles Over LLM-as-a-Judge in CI Gates:** Using an LLM judge to verify financial arithmetic introduces latency, cost, and non-deterministic false positives. PR and release gates rely on exact numeric token-diffing and strict fallback string matching, reserving statistical/semantic evaluation for nightly runs.
+3. **Fail-Closed Safety & Ambiguity Resolution:** Hard rejections (`Income`, `FOIR`) always override Manual Review triggers when multiple rules fail; missing, `null`, `NaN`, or out-of-range AI confidence scores fail closed into Manual Review; and `monthly_income <= 0` rejects safely without division-by-zero errors.
+4. **3-Tier CI Cadence for Cost vs. Coverage:** Fast deterministic contract/boundary checks run on every PR (`@smoke`), full E2E and 3-stage prompt-injection checks run at release gates (`@security`), and multi-run consistency (`k = 5`) plus counterfactual demographic fairness pairs (`N >= 50`) run nightly (`@fairness`, `@consistency`) to separate natural LLM variance from systemic bias.
+5. **Versioned QA Knowledge Base Alongside Code:** Co-locating `qa-knowledge-base/` with `playwright-framework/` turns release impact analysis into a repeatable diff—linking business rules, retired R3 metrics, escaped production defects, and Playwright tags so future releases automatically scope affected regression tests.
+
 ## Repository Structure
 
 ```text
